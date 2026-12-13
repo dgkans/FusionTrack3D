@@ -37,3 +37,7 @@
 - Held-out run (configs/evaluation.yaml, 81 frames) + evaluate; robustness (8 scenarios); benchmark (20 frames × 3) with parity.
 - Results in results/nuscenes/ (RESULTS.md, charts, metrics JSON). 47 tests pass.
 - Demo video: artifacts/runs/*_heldout_video/demo.mp4 (local only, not committed: nuScenes imagery).
+
+## 2026-12-13
+- Pushed to https://github.com/dgkans/FusionTrack3D. GitHub Actions run 49050951961: 4/4 jobs green (ubuntu/macos × py3.12/3.13).
+- Demo video writer switched to H.264 (avc1); mp4v output did not play in QuickTime/VS Code.

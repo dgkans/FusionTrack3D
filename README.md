@@ -1,18 +1,26 @@
 # FusionTrack3D — camera-LiDAR fusion and 3D multi-object tracking (offline)
 
-An offline robotics perception pipeline. It reads time-associated front-camera images and LiDAR
-scans from **nuScenes v1.0-mini**, detects objects with **YOLO11n** (ONNX Runtime CPU reference;
-optional CoreML / PyTorch CPU / MPS), lifts each 2D detection to a 3D position using calibrated,
-ego-motion-compensated LiDAR points, tracks objects in the world frame with a **constant-velocity
-Kalman filter + gated Hungarian assignment**, renders a camera + bird's-eye-view video, and measures
-detection, fusion, tracking, robustness and latency.
+FusionTrack3D takes the front camera and the roof LiDAR from a real self-driving dataset and works out
+where every car and pedestrian is in 3D. Then it follows each one over time.
 
-It is a portfolio project, not an autonomous-driving system: no safety claims, no physical hardware,
-and no learned 3D detector.
+The camera tells you what an object is. The LiDAR tells you how far away it is. This project joins the two.
+A YOLO11n detector finds objects in the image. LiDAR points that land inside each box give the distance.
+A Kalman filter keeps track of each object from frame to frame and gives it a steady ID and a speed.
+At the end the evaluator checks everything against the dataset's ground truth.
 
-> **Status:** complete v1. Verified on an Apple M5 MacBook Air (macOS 26.6, Python 3.13.5): 47 pytest
-> tests pass, a real held-out nuScenes evaluation ran end to end, and native-vs-ONNX parity is verified.
-> Full measured results: [results/nuscenes/RESULTS.md](results/nuscenes/RESULTS.md).
+I built this as a portfolio project to learn sensor fusion properly. It is not a self-driving system.
+It makes no safety claims and has never run on a real car. It also has no learned 3D detector.
+Everything runs offline on a laptop CPU.
+
+![Synthetic demo: camera view with tracked boxes on the left and bird's-eye view on the right](docs/media/demo_synthetic.gif)
+
+*The clip above uses the synthetic test scene because nuScenes images can't be redistributed here.
+Run the commands below to make the same video on real nuScenes data.*
+
+> **Status:** v1 is done. I tested it on an Apple M5 MacBook Air with Python 3.13.
+> All 47 tests pass and the full held-out evaluation on real nuScenes scenes runs end to end.
+> CI runs on Ubuntu and macOS with Python 3.12 and 3.13 and it passes.
+> All measured numbers are in [results/nuscenes/RESULTS.md](results/nuscenes/RESULTS.md).
 
 ## Architecture
 ```mermaid
@@ -128,7 +136,7 @@ Synthetic smoke-test numbers live separately in [results/synthetic](results/synt
 ## What it does NOT do
 No 3D box size/yaw estimation (position + uncertainty only, center approximated by a class-size prior);
 no LiDAR scan deskewing; no learned 3D detector or BEV fusion; only the front camera; 2 Hz keyframes only;
-no official nuScenes benchmark numbers; no real weather/hardware failure testing; no Windows run verified.
+no official nuScenes benchmark numbers; no real weather/hardware failure testing; no Windows run verified (CI covers Ubuntu and macOS only).
 
 ## Demo recording guide
 After the real run: open `artifacts/runs/<run>/demo.mp4` (held-out scenes scene-0103 and scene-0916; their
