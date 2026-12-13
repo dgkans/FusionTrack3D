@@ -1,0 +1,18 @@
+# Frozen evaluation protocol for the held-out split (do not tune against these results).
+seed: 0
+dataset:
+  name: nuscenes
+  root: data/nuscenes
+  split: heldout
+detector:
+  backend: onnx-cpu
+evaluation:
+  max_range_m: 50.0
+  min_visibility: 2        # nuScenes visibility bin >= 40-60 %
+  min_lidar_points: 1
+  iou_threshold: 0.5
+  center_distance_m: 2.0
+  include_predicted: false
+output:
+  dir: artifacts/runs
+  video: false

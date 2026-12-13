@@ -1,0 +1,13 @@
+# No-download smoke demo on the deterministic synthetic fixture. Metrics are NOT real-data performance.
+seed: 0
+dataset:
+  name: synthetic
+  split: heldout
+  synthetic:
+    num_frames: 20
+    dt: 0.5
+detector:
+  backend: synthetic-mock
+output:
+  dir: artifacts/runs
+  video: true

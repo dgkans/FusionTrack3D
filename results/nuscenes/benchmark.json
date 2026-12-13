@@ -1,0 +1,244 @@
+{
+ "environment": {
+  "python": "3.13.5",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "opencv-python-headless": "5.1.0.95",
+   "onnxruntime": "1.32.0",
+   "onnx": "1.23.2",
+   "pyyaml": "6.0.4",
+   "matplotlib": "3.11.2",
+   "torch": "2.15.0",
+   "torchvision": "0.29.2",
+   "ultralytics": "8.4.236"
+  },
+  "cpu": "Apple M5",
+  "memory_gb": 16.0
+ },
+ "num_frames": 20,
+ "repeats": 3,
+ "warmup": 5,
+ "dataset": "nuscenes",
+ "is_synthetic": false,
+ "image_size": [
+  1600,
+  900
+ ],
+ "imgsz": 640,
+ "threads": "runtime default",
+ "note": "disk I/O and one-time model load excluded; timings use time.perf_counter; MPS synchronized",
+ "backends": {
+  "onnx-cpu": {
+   "available": true,
+   "providers": [
+    "CPUExecutionProvider"
+   ],
+   "model_load_ms": 35.8,
+   "preprocess": {
+    "p50_ms": 1.57,
+    "p95_ms": 2.855,
+    "mean_ms": 1.882,
+    "n": 60
+   },
+   "inference": {
+    "p50_ms": 15.201,
+    "p95_ms": 17.263,
+    "mean_ms": 15.34,
+    "n": 60
+   },
+   "postprocess": {
+    "p50_ms": 0.827,
+    "p95_ms": 1.427,
+    "mean_ms": 0.937,
+    "n": 60
+   },
+   "detector_total": {
+    "p50_ms": 17.617,
+    "p95_ms": 20.942,
+    "mean_ms": 18.159,
+    "n": 60
+   },
+   "detector_fps_p50": 56.76
+  },
+  "onnx-coreml": {
+   "available": true,
+   "providers": [
+    "CoreMLExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "model_load_ms": 1003.9,
+   "preprocess": {
+    "p50_ms": 1.616,
+    "p95_ms": 2.775,
+    "mean_ms": 1.793,
+    "n": 60
+   },
+   "inference": {
+    "p50_ms": 5.475,
+    "p95_ms": 5.851,
+    "mean_ms": 5.523,
+    "n": 60
+   },
+   "postprocess": {
+    "p50_ms": 0.859,
+    "p95_ms": 0.923,
+    "mean_ms": 0.864,
+    "n": 60
+   },
+   "detector_total": {
+    "p50_ms": 7.972,
+    "p95_ms": 9.401,
+    "mean_ms": 8.179,
+    "n": 60
+   },
+   "detector_fps_p50": 125.44
+  },
+  "torch-cpu": {
+   "available": true,
+   "providers": [
+    "torch:cpu"
+   ],
+   "model_load_ms": 780.8,
+   "preprocess": {
+    "p50_ms": 1.348,
+    "p95_ms": 1.423,
+    "mean_ms": 1.364,
+    "n": 60
+   },
+   "inference": {
+    "p50_ms": 38.103,
+    "p95_ms": 38.333,
+    "mean_ms": 38.085,
+    "n": 60
+   },
+   "postprocess": {
+    "p50_ms": 0.721,
+    "p95_ms": 0.791,
+    "mean_ms": 0.733,
+    "n": 60
+   },
+   "detector_total": {
+    "p50_ms": 40.2,
+    "p95_ms": 40.475,
+    "mean_ms": 40.182,
+    "n": 60
+   },
+   "detector_fps_p50": 24.88
+  },
+  "torch-mps": {
+   "available": true,
+   "providers": [
+    "torch:mps"
+   ],
+   "model_load_ms": 83.5,
+   "preprocess": {
+    "p50_ms": 1.426,
+    "p95_ms": 1.576,
+    "mean_ms": 1.447,
+    "n": 60
+   },
+   "inference": {
+    "p50_ms": 7.361,
+    "p95_ms": 9.182,
+    "mean_ms": 7.534,
+    "n": 60
+   },
+   "postprocess": {
+    "p50_ms": 0.728,
+    "p95_ms": 0.8,
+    "mean_ms": 0.729,
+    "n": 60
+   },
+   "detector_total": {
+    "p50_ms": 9.525,
+    "p95_ms": 11.427,
+    "mean_ms": 9.71,
+    "n": 60
+   },
+   "detector_fps_p50": 104.99
+  }
+ },
+ "parity": [
+  {
+   "reference": "onnx-cpu",
+   "candidate": "onnx-coreml",
+   "frames": 20,
+   "raw_output_max_abs_diff": 49.039612,
+   "detections_reference": 376,
+   "detections_candidate": 381,
+   "matched_iou_ge_0.9": 375,
+   "match_rate": 0.9843,
+   "mean_iou_matched": 0.9782,
+   "min_iou_matched": 0.92477,
+   "max_score_abs_diff": 0.0081,
+   "label_mismatches": 0,
+   "tolerance": "pass if match_rate >= 0.98, min IoU >= 0.95 and max score diff <= 0.02",
+   "pass": false
+  },
+  {
+   "reference": "onnx-cpu",
+   "candidate": "torch-cpu",
+   "frames": 20,
+   "raw_output_max_abs_diff": 0.020966,
+   "detections_reference": 376,
+   "detections_candidate": 376,
+   "matched_iou_ge_0.9": 376,
+   "match_rate": 1.0,
+   "mean_iou_matched": 1.0,
+   "min_iou_matched": 0.99999,
+   "max_score_abs_diff": 0.0,
+   "label_mismatches": 0,
+   "tolerance": "pass if match_rate >= 0.98, min IoU >= 0.95 and max score diff <= 0.02",
+   "pass": true
+  },
+  {
+   "reference": "onnx-cpu",
+   "candidate": "torch-mps",
+   "frames": 20,
+   "raw_output_max_abs_diff": 0.019012,
+   "detections_reference": 376,
+   "detections_candidate": 376,
+   "matched_iou_ge_0.9": 376,
+   "match_rate": 1.0,
+   "mean_iou_matched": 1.0,
+   "min_iou_matched": 0.99998,
+   "max_score_abs_diff": 0.0,
+   "label_mismatches": 0,
+   "tolerance": "pass if match_rate >= 0.98, min IoU >= 0.95 and max score diff <= 0.02",
+   "pass": true
+  }
+ ],
+ "non_detector_stages": {
+  "detector_backend": "onnx-cpu",
+  "pointcloud": {
+   "p50_ms": 8.18,
+   "p95_ms": 9.279,
+   "mean_ms": 8.234,
+   "n": 60
+  },
+  "fusion": {
+   "p50_ms": 0.805,
+   "p95_ms": 1.064,
+   "mean_ms": 0.84,
+   "n": 60
+  },
+  "tracking": {
+   "p50_ms": 0.224,
+   "p95_ms": 0.322,
+   "mean_ms": 0.234,
+   "n": 60
+  },
+  "end_to_end": {
+   "p50_ms": 26.285,
+   "p95_ms": 29.354,
+   "mean_ms": 26.645,
+   "n": 60
+  },
+  "end_to_end_fps_p50": 38.04
+ },
+ "peak_rss_mb": 891.7
+}

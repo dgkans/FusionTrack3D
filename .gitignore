@@ -1,0 +1,26 @@
+# Local environment (may be a symlink to *.nosync to keep it out of iCloud)
+.venv
+.venv.nosync/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Licensed data, model weights and bulky run outputs are never committed
+data
+data.nosync/
+models
+models.nosync/
+artifacts
+artifacts.nosync/
+*.tgz
+*.pt
+*.onnx
+*.mp4
+
+# Ultralytics may drop files here during export
+runs/
+
+# Local-only notes (not pushed)
+*.local.md
+Project_3_FusionTrack3D_Master_Prompt.md

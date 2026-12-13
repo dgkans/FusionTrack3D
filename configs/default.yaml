@@ -1,0 +1,15 @@
+# Real-data run on nuScenes v1.0-mini (CAM_FRONT + LIDAR_TOP keyframes, 2 Hz).
+# Everything not listed here uses the defaults in src/fusiontrack3d/config.py.
+seed: 0
+dataset:
+  name: nuscenes
+  root: data/nuscenes
+  version: v1.0-mini
+  split: heldout          # official mini_val: scene-0103, scene-0916
+detector:
+  backend: onnx-cpu
+  model_onnx: models/yolo11n.onnx
+  model_pt: models/yolo11n.pt
+output:
+  dir: artifacts/runs
+  video: true

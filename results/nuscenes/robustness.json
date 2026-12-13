@@ -1,0 +1,90 @@
+[
+ {
+  "scenario": "clean",
+  "params": "{}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.8886,
+  "bev_mae": 1.32,
+  "mota_bev": 0.3834586466165414,
+  "idf1_bev": 0.5452674897119342,
+  "idsw_bev": 6,
+  "mota_2d": 0.30676691729323313
+ },
+ {
+  "scenario": "point_dropout",
+  "params": "{\"point_dropout\": 0.5}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.7454,
+  "bev_mae": 1.894,
+  "mota_bev": 0.2721804511278195,
+  "idf1_bev": 0.4558659217877095,
+  "idsw_bev": 5,
+  "mota_2d": 0.2466165413533835
+ },
+ {
+  "scenario": "point_noise",
+  "params": "{\"point_noise_std_m\": 0.1}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.8833,
+  "bev_mae": 1.322,
+  "mota_bev": 0.3789473684210526,
+  "idf1_bev": 0.5501551189245087,
+  "idsw_bev": 4,
+  "mota_2d": 0.3142857142857143
+ },
+ {
+  "scenario": "lidar_missing",
+  "params": "{\"lidar_missing_prob\": 0.3}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.6499,
+  "bev_mae": 1.363,
+  "mota_bev": 0.23007518796992477,
+  "idf1_bev": 0.3748517200474496,
+  "idsw_bev": 1,
+  "mota_2d": 0.19398496240601504
+ },
+ {
+  "scenario": "detection_drop",
+  "params": "{\"detection_drop_prob\": 0.3}",
+  "mean_ap50": 0.412,
+  "fusion_coverage": 0.8893,
+  "bev_mae": 1.483,
+  "mota_bev": 0.2120300751879699,
+  "idf1_bev": 0.3501762632197415,
+  "idsw_bev": 11,
+  "mota_2d": 0.15488721804511274
+ },
+ {
+  "scenario": "calib_rotation",
+  "params": "{\"calib_yaw_deg\": 1.0}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.8806,
+  "bev_mae": 2.388,
+  "mota_bev": 0.3007518796992481,
+  "idf1_bev": 0.48643006263048016,
+  "idsw_bev": 9,
+  "mota_2d": 0.2706766917293233
+ },
+ {
+  "scenario": "calib_translation",
+  "params": "{\"calib_translation_m\": 0.1}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.878,
+  "bev_mae": 1.433,
+  "mota_bev": 0.3699248120300752,
+  "idf1_bev": 0.5351239669421488,
+  "idsw_bev": 7,
+  "mota_2d": 0.30225563909774433
+ },
+ {
+  "scenario": "timestamp_offset",
+  "params": "{\"timestamp_offset_s\": 0.05}",
+  "mean_ap50": 0.5553,
+  "fusion_coverage": 0.878,
+  "bev_mae": 1.438,
+  "mota_bev": 0.3639097744360902,
+  "idf1_bev": 0.5264248704663212,
+  "idsw_bev": 8,
+  "mota_2d": 0.31729323308270674
+ }
+]

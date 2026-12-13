@@ -1,0 +1,27 @@
+name: ci
+# Deterministic, no-network tests: unit tests + synthetic end-to-end CLI runs.
+# No dataset or model downloads; real-data and parity tests skip themselves.
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Synthetic smoke demo
+        run: |
+          python -m fusiontrack3d doctor
+          python -m fusiontrack3d run --config configs/synthetic.yaml --max-frames 10 --evaluate

@@ -1,0 +1,12 @@
+# Tested on macOS 26.6 arm64 (Apple M5), Python 3.13.5, 2026-12-12.
+# Core (required):
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+pyyaml==6.0.4
+matplotlib==3.11.2
+pytest==9.2.0
+# Optional "native" extra (PyTorch inference + ONNX export). Install ultralytics with --no-deps:
+#   pip install torch==2.15.0 torchvision==0.29.2 onnx==1.23.2 psutil requests
+#   pip install --no-deps ultralytics==8.4.236 ultralytics-thop==2.2.5

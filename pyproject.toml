@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusiontrack3d"
+version = "0.1.0"
+description = "Offline camera-LiDAR late fusion and 3D multi-object tracking on nuScenes mini (portfolio project)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "opencv-python-headless>=4.9",
+  "onnxruntime>=1.18",
+  "pyyaml>=6.0",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Native PyTorch inference + ONNX export. Install ultralytics with --no-deps (see README) to keep the venv small.
+native = ["torch>=2.3", "torchvision>=0.18", "onnx>=1.16", "psutil", "requests"]
+
+[project.scripts]
+fusiontrack3d = "fusiontrack3d.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
